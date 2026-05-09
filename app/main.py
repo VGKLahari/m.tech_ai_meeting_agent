@@ -34,12 +34,11 @@ pipeline = MeetingPipeline()
 # initialize agents
 reminder_agent = ReminderAgent()
 
-# Initialize Jira Monitor Agent with your Jira credentials
-# Update these with your actual Jira instance details
+# Initialize Jira Monitor Agent with environment-configured credentials
 jira_monitor = JiraMonitorAgent(
-    jira_url="https://aimeetingagent2001.atlassian.net",
-    email="aimeetingagent2001@gmail.com",
-    api_token="ATATT3xFfGF0QkoFGyIlaZc8Qp4vpLPM4EqJftdT0rmI8QjTapQeeR0GvzoTcj6JPoYw9YTZxHh7woSUY-CqAXCGB5MXouSfyZUnzhw3q1754efKVg9tQujd3Y3cS4GzCuWfN5BoLOsm47Yo-HprINBNjX1tqfkeXr-PQcsp92DKeqQvlt-Voq8=67B0E88C"
+    jira_url=os.getenv("JIRA_URL", "https://your-jira-instance.atlassian.net"),
+    email=os.getenv("JIRA_EMAIL", "your-email@example.com"),
+    api_token=os.getenv("JIRA_API_TOKEN", "your-api-token")
 )
 
 

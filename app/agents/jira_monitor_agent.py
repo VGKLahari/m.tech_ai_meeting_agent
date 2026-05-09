@@ -11,9 +11,9 @@ class JiraMonitorAgent:
 
     def __init__(
         self,
-        jira_url: str = "https://aimeetingagent2001.atlassian.net",
-        email: str = "aimeetingagent2001@gmail.com",
-        api_token: str = "ATATT3xFfGF0QkoFGyIlaZc8Qp4vpLPM4EqJftdT0rmI8QjTapQeeR0GvzoTcj6JPoYw9YTZxHh7woSUY-CqAXCGB5MXouSfyZUnzhw3q1754efKVg9tQujd3Y3cS4GzCuWfN5BoLOsm47Yo-HprINBNjX1tqfkeXr-PQcsp92DKeqQvlt-Voq8=67B0E88C"
+        jira_url: str = "https://your-jira-instance.atlassian.net",
+        email: str = "your-email@example.com",
+        api_token: str = "your-api-token"
     ):
         self.graph = Neo4jClient()
         self.jira = JiraClient(

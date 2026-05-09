@@ -1,12 +1,17 @@
+import os
 from neo4j import GraphDatabase
 
 
 class Neo4jClient:
 
     def __init__(self):
+        neo4j_uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+        neo4j_user = os.getenv("NEO4J_USER", "neo4j")
+        neo4j_password = os.getenv("NEO4J_PASSWORD", "your-neo4j-password")
+
         self.driver = GraphDatabase.driver(
-            "bolt://localhost:7687",
-            auth=("neo4j", "12345678")
+            neo4j_uri,
+            auth=(neo4j_user, neo4j_password)
         )
 
     def store_task(self, meeting_id, task, owner, parsed_deadline, original_deadline):

@@ -1,18 +1,19 @@
+import os
 import smtplib
 from email.mime.text import MIMEText
 from typing import Optional, Dict
 from app.integrations.jira_client import JiraClient
 
-EMAIL = "aimeetingagent2001@gmail.com"
-PASSWORD = "obxf jzya codq vhxv"
-NOTIFICATION_EMAIL = "lahari.vundavalli@gmail.com"
+EMAIL = os.getenv("EMAIL_SENDER", "your-email@example.com")
+PASSWORD = os.getenv("EMAIL_PASSWORD", "your-email-password")
+NOTIFICATION_EMAIL = os.getenv("NOTIFICATION_EMAIL", "notify@example.com")
 
-# Jira configuration - Update these with your actual Jira instance details
+# Jira configuration - use environment variables for secret values
 JIRA_CONFIG = {
-    "jira_url": "https://aimeetingagent2001.atlassian.net",
-    "email": "aimeetingagent2001@gmail.com",
-    "api_token": "ATATT3xFfGF0QkoFGyIlaZc8Qp4vpLPM4EqJftdT0rmI8QjTapQeeR0GvzoTcj6JPoYw9YTZxHh7woSUY-CqAXCGB5MXouSfyZUnzhw3q1754efKVg9tQujd3Y3cS4GzCuWfN5BoLOsm47Yo-HprINBNjX1tqfkeXr-PQcsp92DKeqQvlt-Voq8=67B0E88C",
-    "project_key": "KAN",  # Change to your project key
+    "jira_url": os.getenv("JIRA_URL", "https://your-jira-instance.atlassian.net"),
+    "email": os.getenv("JIRA_EMAIL", "your-email@example.com"),
+    "api_token": os.getenv("JIRA_API_TOKEN", "your-api-token"),
+    "project_key": os.getenv("JIRA_PROJECT_KEY", "KAN"),
 }
 
 

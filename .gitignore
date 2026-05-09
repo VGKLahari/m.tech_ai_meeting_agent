@@ -43,6 +43,10 @@ Thumbs.db
 *.tmp
 temp_*
 
+# Environment files
+.env
+.env.*
+
 # Data files (if not needed)
 data/raw_audio/
 data/processed/
