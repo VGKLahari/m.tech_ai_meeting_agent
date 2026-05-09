@@ -1,0 +1,9 @@
+# New dependencies for Jira Integration
+
+# HTTP requests for Jira API
+requests>=2.31.0
+
+# If you don't already have these, add them:
+# fastapi>=0.100.0
+# neo4j>=5.15.0
+# python-multipart>=0.0.6

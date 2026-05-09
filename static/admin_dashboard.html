@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Meeting Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .question-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #questionInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        #questionInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .quick-btn {
+            padding: 12px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quick-btn:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+            transform: translateX(5px);
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .results h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .result-meta {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-meta p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .result-meta .count {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .tasks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .tasks-table thead {
+            background: #f5f5f5;
+        }
+
+        .tasks-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tasks-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tasks-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f5c6cb;
+            margin-top: 20px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .no-results svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Admin Dashboard</h1>
+            <p>AI Meeting Agent - Task Management</p>
+        </div>
+
+        <div class="card">
+            <h2>🤖 Ask a Question</h2>
+            <p style="color: #666; margin-bottom: 20px;">Ask anything about your tasks in plain English. The AI will understand and fetch the data for you.</p>
+
+            <div class="question-box">
+                <input 
+                    type="text" 
+                    id="questionInput" 
+                    placeholder="e.g., What tasks are pending today? Or show me all overdue tasks..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="btn-primary" onclick="askQuestion()">Ask</button>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 15px; color: #333;">Quick Queries:</h3>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="setQuestion('What tasks are pending today?')">
+                        📅 Tasks Today
+                    </button>
+                    <button class="quick-btn" onclick="setQuestion('Show me all pending tasks')">
+                        📋 All Pending Tasks
+                    </button>
+                    <button class="quick-btn" onclick="setQuestion('What tasks are overdue?')">
+                        ⚠️ Overdue Tasks
+                    </button>
+                    <button class="quick-btn" onclick="setQuestion('Show me upcoming tasks in 7 days')">
+                        🔜 Next 7 Days
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultsContainer"></div>
+    </div>
+
+    <script>
+        function setQuestion(question) {
+            document.getElementById('questionInput').value = question;
+            askQuestion();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                askQuestion();
+            }
+        }
+
+        async function askQuestion() {
+            const question = document.getElementById('questionInput').value.trim();
+
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('resultsContainer');
+            resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Thinking...</p></div>';
+
+            try {
+                const response = await fetch('/admin/ask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    resultsDiv.innerHTML = `<div class="card"><div class="error">❌ Error: ${data.error}</div></div>`;
+                    return;
+                }
+
+                displayResults(data);
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="card"><div class="error">❌ Failed to fetch results: ${error.message}</div></div>`;
+            }
+        }
+
+        function displayResults(data) {
+            const resultsDiv = document.getElementById('resultsContainer');
+            const results = data.results || [];
+
+            if (results.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="card">
+                        <div class="no-results">
+                            <p>No results found</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="card">
+                    <div class="results">
+                        <h2>📊 Results</h2>
+                        <div class="result-meta">
+                            <p><strong>Question:</strong> ${data.question || 'Query executed'}</p>
+                            <p><strong>Found:</strong> <span class="count">${data.count} ${data.count === 1 ? 'task' : 'tasks'}</span></p>
+                        </div>
+            `;
+
+            if (results.length > 0) {
+                html += `
+                    <table class="tasks-table">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Owner</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                results.forEach(task => {
+                    const status = task.status || 'pending';
+                    const statusClass = status === 'pending' ? 'status-pending' : 'status-completed';
+                    html += `
+                        <tr>
+                            <td>${task.task || 'N/A'}</td>
+                            <td>${task.owner || 'Unassigned'}</td>
+                            <td>${task.deadline || 'N/A'}</td>
+                            <td><span class="status-badge ${statusClass}">${status}</span></td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
